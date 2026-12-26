@@ -543,11 +543,33 @@ so the skill cannot remove it.
 After `git pull`, open the skill from the **Skills** tab. Paste the changed
 blocks again.
 
-### Always-on
+### Always-on with Slackbot memory
 
-Slack documents no setting that applies your instructions to every Slackbot
-conversation. Slackbot memory saves style preferences, but the memory
-documentation does not say that a preference applies to every reply.
+A style preference in Slackbot memory applies to every reply, with no skill.
+
+1. Click **Slackbot** at the top of your sidebar. Open the **Memories** tab.
+2. Click **Add** next to **Style and Format Preferences**.
+3. Paste the Memory preference block from
+   [`skills/attention-control/agents/slackbot.md`](./skills/attention-control/agents/slackbot.md).
+4. Save the preference.
+
+To check it, start a new conversation without a skill. Send
+`How do I snooze notifications for an hour?` The reply ends with "Next action:".
+
+The preference is short, so it carries fewer rules than the skill. Keep the
+skill for the full rules when you pick it.
+
+Three facts from testing, not from Slack's documentation:
+
+1. A draft that Slackbot writes for other people keeps a normal voice. Only
+   Slackbot's own text around the draft follows the preference.
+2. Slackbot can still pick the skill on its own while the preference is saved.
+   The reply follows the style either way.
+3. The **Memories** tab says that Slackbot updates memory from your activity
+   every two weeks. After an update, check that your preference text is
+   unchanged.
+
+To turn it off, remove the preference from **Style and Format Preferences**.
 
 </details>
 
@@ -685,7 +707,8 @@ Exceptions:
    `$attention-control:attention-control`. A skill you copy in yourself keeps the
    short name.
 5. **Slackbot.** The rules apply after you pick the skill from **Skills** above
-   the message field, or name it in your prompt.
+   the message field, or name it in your prompt. A memory preference applies a
+   short form of the rules to every reply.
 
 ## Troubleshooting
 
