@@ -531,6 +531,13 @@ Slackbot also picks a skill on its own when a request matches the skill
 description. This description tells Slackbot to use the skill only when you
 pick it or name it.
 
+### Known limit
+
+A reply that uses the skill can open with a line such as "I used the
+Attention Control skill to put this together." The skill tells Slackbot never
+to open with a sentence about the skill. In testing, the line still appears,
+so the skill cannot remove it.
+
 ### Update
 
 After `git pull`, open the skill from the **Skills** tab. Paste the changed
