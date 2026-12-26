@@ -100,12 +100,13 @@ Muốn áp dụng ở mọi lượt, hãy đặt đoạn luôn bật trong
 </details>
 
 <details>
-<summary><strong>Cursor, Gemini CLI, Copilot, Zed và cài đặt thủ công</strong></summary>
+<summary><strong>Cursor, Gemini CLI, Copilot, Zed, Slackbot và cài đặt thủ công</strong></summary>
 
 Xem [INSTALL.md](../../INSTALL.md). Không tác nhân nào trong số đó có chỗ dành
 cho output style, nên bộ quy tắc đến dưới dạng kỹ năng, tệp quy tắc hoặc một khối
 `AGENTS.md`. Theo hướng kỹ năng, hãy gõ `/attention-control` và nói "stop
-attention control" để tắt.
+attention control" để tắt. Trên Slackbot, hãy chọn kỹ năng từ **Skills** phía
+trên ô nhập tin nhắn.
 
 </details>
 

@@ -99,11 +99,12 @@ control"이라고 말하세요. 매 턴 적용하려면
 </details>
 
 <details>
-<summary><strong>Cursor, Gemini CLI, Copilot, Zed, 수동 설치</strong></summary>
+<summary><strong>Cursor, Gemini CLI, Copilot, Zed, Slackbot, 수동 설치</strong></summary>
 
 [INSTALL.md](../../INSTALL.md)를 참고하세요. 모두 출력 스타일 자리가 없어서 이
 규칙은 스킬, 규칙 파일, 또는 `AGENTS.md` 블록으로 제공됩니다. 스킬 경로에서는
 `/attention-control`을 입력하고, 끄려면 "stop attention control"이라고 말하세요.
+Slackbot에서는 메시지 입력란 위의 **Skills**에서 스킬을 고르세요.
 
 </details>
 

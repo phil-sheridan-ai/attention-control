@@ -25,12 +25,18 @@ env:
   # Pinned so a CLI release breaks this job on the commit that bumps the pin,
   # not on an unrelated pull request. Bump this line to test a newer CLI.
   CLAUDE_CODE_VERSION: "2.1.220"
+  # The job needs no network beyond the npm install. These stop the CLI's
+  # telemetry, error reporting, update checks, and feature-flag fetches, and
+  # the official marketplace auto-install, which the first variable does not
+  # cover. Source: https://code.claude.com/docs/en/env-vars
+  CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1"
+  CLAUDE_CODE_DISABLE_OFFICIAL_MARKETPLACE_AUTOINSTALL: "1"
 
 jobs:
   load:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Install Claude Code
         run: npm install -g "@anthropic-ai/claude-code@$CLAUDE_CODE_VERSION"

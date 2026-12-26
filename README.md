@@ -97,11 +97,12 @@ to turn it off. For every turn instead, put the always-on snippet from
 </details>
 
 <details>
-<summary><strong>Cursor, Gemini CLI, Copilot, Zed, and manual install</strong></summary>
+<summary><strong>Cursor, Gemini CLI, Copilot, Zed, Slackbot, and manual install</strong></summary>
 
 See [INSTALL.md](./INSTALL.md). None of them has an output style slot, so the
 rules ship as a skill, a rules file, or an `AGENTS.md` block. On a skill route,
-type `/attention-control` and say "stop attention control" to turn it off.
+type `/attention-control` and say "stop attention control" to turn it off. On
+Slackbot, pick the skill from **Skills** above the message field.
 
 </details>
 
