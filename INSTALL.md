@@ -510,10 +510,15 @@ It holds one block for each field of the skill form.
 2. Click **Add skill**, then select **Create a skill**.
 3. Click **Build from scratch**.
 4. Paste the Description block below **Description**.
-5. Click **[New Skill]** and paste the Name block.
-6. Paste the Steps block below **Steps**.
-7. Paste the Output block below **Output**.
-8. Click **Use skill** to test it.
+5. Select all of the template text in **Instructions**. Paste the Instructions
+   block over it.
+6. Paste the Example prompt block into **Example prompt**.
+7. Click **Use skill** to test it.
+
+The Instructions block holds the skill name, the steps, and the output in the
+order of the template that it replaces. Slack's help article names these
+fields **Steps** and **Output**. The form in the desktop app shows one
+**Instructions** field that holds both.
 
 Leave **Apps** empty. The rules use no app.
 

@@ -98,11 +98,11 @@ class SyncStyleTest(unittest.TestCase):
             self.assertIn(f"**{headword}**", skill)
         self.assertIn("Never invent a specific to fill the gap.", skill)
 
-    def test_slackbot_steps_keep_each_item_on_one_line(self):
+    def test_slackbot_instructions_keep_each_item_on_one_line(self):
         # A Slack form field shows a hard line break as a break mid-sentence.
-        # Every line of the Steps block starts an item, a heading, or is blank.
-        skill = sync_style.build_slackbot(self._canonical_body())
-        steps = skill.split("## Steps\n\n```text\n", 1)[1].split("\n```", 1)[0]
+        # Every line of the Instructions block starts an item, a heading, or is
+        # blank.
+        steps = sync_style.slackbot_instructions(self._canonical_body())
 
         for line in steps.split("\n"):
             with self.subTest(line=line):

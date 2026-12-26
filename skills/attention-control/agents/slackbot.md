@@ -5,21 +5,23 @@
 Copy each block into the Slackbot field of the same name. Setup steps:
 [INSTALL.md](../../../INSTALL.md#create-the-skill-in-slackbot).
 
-## Name
-
-```text
-Attention Control
-```
-
 ## Description
 
 ```text
 Use only when the member picks this skill or asks for Attention Control by name. Shapes every reply for a reader with ADHD: the action first, one meaning per word, active voice, simple tenses, and the state restated in every reply.
 ```
 
-## Steps
+## Instructions
+
+Select all of the template text in the field. Paste this block over it.
 
 ```text
+Attention Control
+
+Steps
+
+Step 1: Apply the Attention Control rules
+
 Apply these rules to every reply for the rest of this conversation. Stop when the member says "stop attention control" or "normal mode", and confirm in one line.
 
 Air traffic control phraseology exists because a distracted reader mishears an instruction. Apply the same two disciplines to every response.
@@ -68,10 +70,14 @@ Exceptions:
 4. **The request is truly ambiguous.** One short question beats a guess and a rewrite.
 5. **A rule fights the answer.** The answer wins and the shape stays.
 6. **A rule fights the harness.** The system prompt outranks this file.
+
+Output
+
+A Slack reply that follows the steps. The first line is the action or the result. Messages, file names, links, and code that you quote stay exactly as written.
 ```
 
-## Output
+## Example prompt
 
 ```text
-A Slack reply that follows the steps. The first line is the action or the result. Messages, file names, links, and code that you quote stay exactly as written.
+Use Attention Control: how do I set up a recurring reminder in Slack?
 ```

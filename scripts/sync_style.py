@@ -325,14 +325,43 @@ SLACKBOT_OUTPUT = (
     " as written."
 )
 
+SLACKBOT_EXAMPLE_PROMPT = (
+    "Use Attention Control: how do I set up a recurring reminder in Slack?"
+)
+
 
 def text_block(text: str) -> str:
     return f"```text\n{text}\n```"
 
 
+def slackbot_instructions(body: str) -> str:
+    """Return the Instructions field: name, steps, and output in one block.
+
+    The Slackbot form prefills Instructions with a template in this order:
+    the skill name, a "Steps" heading, then an "Output" heading. The block
+    replaces that template and keeps its order.
+    """
+    return "\n".join(
+        [
+            SLACKBOT_NAME,
+            "",
+            "Steps",
+            "",
+            "Step 1: Apply the Attention Control rules",
+            "",
+            SLACKBOT_INVOCATION,
+            "",
+            *short_form(body, width=None),
+            "",
+            "Output",
+            "",
+            SLACKBOT_OUTPUT,
+        ]
+    )
+
+
 def build_slackbot(body: str) -> str:
     """Render the Slackbot skill as one copyable block per form field."""
-    steps = "\n".join([SLACKBOT_INVOCATION, "", *short_form(body, width=None)])
     return "\n".join(
         [
             "# Attention Control for Slackbot",
@@ -342,21 +371,19 @@ def build_slackbot(body: str) -> str:
             "Copy each block into the Slackbot field of the same name. Setup steps:",
             "[INSTALL.md](../../../INSTALL.md#create-the-skill-in-slackbot).",
             "",
-            "## Name",
-            "",
-            text_block(SLACKBOT_NAME),
-            "",
             "## Description",
             "",
             text_block(SLACKBOT_DESCRIPTION),
             "",
-            "## Steps",
+            "## Instructions",
             "",
-            text_block(steps),
+            "Select all of the template text in the field. Paste this block over it.",
             "",
-            "## Output",
+            text_block(slackbot_instructions(body)),
             "",
-            text_block(SLACKBOT_OUTPUT),
+            "## Example prompt",
+            "",
+            text_block(SLACKBOT_EXAMPLE_PROMPT),
             "",
         ]
     )
