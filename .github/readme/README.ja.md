@@ -100,12 +100,13 @@ Codex はプラグインのスキル名にプラグイン名を前置します�
 </details>
 
 <details>
-<summary><strong>Cursor、Gemini CLI、Copilot、Zed、手動インストール</strong></summary>
+<summary><strong>Cursor、Gemini CLI、Copilot、Zed、Slackbot、手動インストール</strong></summary>
 
 [INSTALL.md](../../INSTALL.md) を参照してください。いずれも出力スタイルの枠を
 持たないため、ルールはスキル、ルールファイル、または `AGENTS.md` のブロックとして
 届きます。スキル経路では `/attention-control` と入力し、止めるときは
-「stop attention control」と伝えます。
+「stop attention control」と伝えます。Slackbot では、メッセージ欄の上にある
+**Skills** からスキルを選びます。
 
 </details>
 

@@ -7,7 +7,8 @@ container: a skill, a rules file, or an agent-instruction file. Those copies are
 real files rather than symlinks, so Windows clones and GitHub ZIP downloads work.
 
 INSTALL.md carries a short form of the same rules for readers who paste them into
-an AGENTS.md file. That snippet is generated too, between the markers in the
+an AGENTS.md file. The Slackbot skill reuses that short form as its Steps field,
+because a Slackbot skill is a form that a member fills in by hand, not a file. That snippet is generated too, between the markers in the
 "always-on snippet" section. It takes its rules from the canonical file and its
 framing prose from this script, so a rule this script cannot find is an error
 rather than a silent omission.
@@ -224,16 +225,63 @@ def first_sentence(text: str) -> str:
     return head if head.endswith(".") else f"{head}."
 
 
-def wrap(text: str, indent: str = "") -> str:
-    return textwrap.fill(text, width=79, subsequent_indent=indent, break_long_words=False)
+def wrap(text: str, indent: str = "", width: int | None = 79) -> str:
+    """Fill `text` to `width`. A width of None keeps each item on one line."""
+    if width is None:
+        return text
+    return textwrap.fill(text, width=width, subsequent_indent=indent, break_long_words=False)
 
 
-def build_snippet(body: str) -> str:
-    """Render the short form that INSTALL.md tells readers to paste."""
+def short_form(body: str, width: int | None = 79) -> list[str]:
+    """Return the short form of the rules, one output line per item.
+
+    INSTALL.md wraps it at 79 columns for a markdown file. The Slackbot skill
+    passes width=None, because a hard line break in a Slack form field shows as
+    a break in the middle of a sentence.
+    """
     scope = section(body, "Scope")
     shape = numbered_rules(section(body, "Shape rules"), "Shape rules")
     language = section(body, "Language rules")
     precedence = section(body, "Precedence")
+    exceptions = numbered_rules(
+        section(body, "When to break the rules"), "When to break the rules"
+    )
+
+    header = SNIPPET_HEADER if width else " ".join(SNIPPET_HEADER.split())
+    parts = [header, "", "Shape:", ""]
+    parts += [f"{number}. {headword}" for number, (headword, _) in enumerate(shape, 1)]
+    parts += ["", "Language:", ""]
+    parts += [
+        wrap(f"- {rule}", indent="  ", width=width)
+        for rule in pick(bullets(language), LANGUAGE_KEYS, "'## Language rules'")
+    ]
+    parts += [
+        wrap(f"- Use these standard verbs: {standard_verbs(language)}.", indent="  ", width=width)
+    ]
+    parts += [
+        "",
+        wrap(f"Reproduce verbatim: {verbatim_targets(scope)}.", width=width),
+        "",
+        wrap(pick(paragraphs(scope), (ACCURACY_KEY,), "'## Scope'")[0], width=width),
+        "",
+        "Uncertainty:",
+        "",
+    ]
+    parts += [
+        wrap(f"- {rule}", indent="  ", width=width)
+        for rule in pick(bullets(precedence), UNCERTAINTY_KEYS, "'## Precedence'")
+    ]
+    parts += ["", "Exceptions:", ""]
+    parts += [
+        wrap(f"{number}. **{headword}** {first_sentence(rest)}", indent="   ", width=width)
+        for number, (headword, rest) in enumerate(exceptions, 1)
+    ]
+    return parts
+
+
+def build_snippet(body: str) -> str:
+    """Render the short form that INSTALL.md tells readers to paste."""
+    shape = numbered_rules(section(body, "Shape rules"), "Shape rules")
     exceptions = numbered_rules(
         section(body, "When to break the rules"), "When to break the rules"
     )
@@ -250,38 +298,71 @@ def build_snippet(body: str) -> str:
         "```markdown",
         "## Output style",
         "",
-        SNIPPET_HEADER,
-        "",
-        "Shape:",
-        "",
     ]
-    parts += [f"{number}. {headword}" for number, (headword, _) in enumerate(shape, 1)]
-    parts += ["", "Language:", ""]
-    parts += [
-        wrap(f"- {rule}", indent="  ")
-        for rule in pick(bullets(language), LANGUAGE_KEYS, "'## Language rules'")
-    ]
-    parts += [wrap(f"- Use these standard verbs: {standard_verbs(language)}.", indent="  ")]
-    parts += [
-        "",
-        wrap(f"Reproduce verbatim: {verbatim_targets(scope)}."),
-        "",
-        wrap(pick(paragraphs(scope), (ACCURACY_KEY,), "'## Scope'")[0]),
-        "",
-        "Uncertainty:",
-        "",
-    ]
-    parts += [
-        wrap(f"- {rule}", indent="  ")
-        for rule in pick(bullets(precedence), UNCERTAINTY_KEYS, "'## Precedence'")
-    ]
-    parts += ["", "Exceptions:", ""]
-    parts += [
-        wrap(f"{number}. **{headword}** {first_sentence(rest)}", indent="   ")
-        for number, (headword, rest) in enumerate(exceptions, 1)
-    ]
+    parts += short_form(body)
     parts += ["```", "", SNIPPET_END]
     return "\n".join(parts)
+
+
+SLACKBOT_NAME = "Attention Control"
+
+SLACKBOT_DESCRIPTION = (
+    "Use only when the member picks this skill or asks for Attention Control by"
+    " name. Shapes every reply for a reader with ADHD: the action first, one"
+    " meaning per word, active voice, simple tenses, and the state restated in"
+    " every reply."
+)
+
+SLACKBOT_INVOCATION = (
+    "Apply these rules to every reply for the rest of this conversation. Stop"
+    ' when the member says "stop attention control" or "normal mode", and'
+    " confirm in one line."
+)
+
+SLACKBOT_OUTPUT = (
+    "A Slack reply that follows the steps. The first line is the action or the"
+    " result. Messages, file names, links, and code that you quote stay exactly"
+    " as written."
+)
+
+
+def text_block(text: str) -> str:
+    return f"```text\n{text}\n```"
+
+
+def build_slackbot(body: str) -> str:
+    """Render the Slackbot skill as one copyable block per form field."""
+    steps = "\n".join([SLACKBOT_INVOCATION, "", *short_form(body, width=None)])
+    return "\n".join(
+        [
+            "# Attention Control for Slackbot",
+            "",
+            GENERATED_BY,
+            "",
+            "Copy each block into the Slackbot field of the same name. Setup steps:",
+            "[INSTALL.md](../../../INSTALL.md#create-the-skill-in-slackbot).",
+            "",
+            "## Name",
+            "",
+            text_block(SLACKBOT_NAME),
+            "",
+            "## Description",
+            "",
+            text_block(SLACKBOT_DESCRIPTION),
+            "",
+            "## Steps",
+            "",
+            text_block(steps),
+            "",
+            "## Output",
+            "",
+            text_block(SLACKBOT_OUTPUT),
+            "",
+        ]
+    )
+
+
+TARGETS[Path("skills/attention-control/agents/slackbot.md")] = build_slackbot
 
 
 SECTION_TARGETS = {

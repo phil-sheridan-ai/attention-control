@@ -81,6 +81,33 @@ class SyncStyleTest(unittest.TestCase):
         self.assertIn(sync_style.SNIPPET_END, text)
         self.assertIn(sync_style.build_snippet(self._canonical_body()), text)
 
+    def test_slackbot_steps_carry_every_rule_and_exception(self):
+        body = self._canonical_body()
+        rules = sync_style.numbered_rules(
+            sync_style.section(body, "Shape rules"), "Shape rules"
+        )
+        exceptions = sync_style.numbered_rules(
+            sync_style.section(body, "When to break the rules"), "When to break the rules"
+        )
+
+        skill = sync_style.build_slackbot(body)
+
+        for number, (headword, _) in enumerate(rules, 1):
+            self.assertIn(f"{number}. {headword}", skill)
+        for headword, _ in exceptions:
+            self.assertIn(f"**{headword}**", skill)
+        self.assertIn("Never invent a specific to fill the gap.", skill)
+
+    def test_slackbot_steps_keep_each_item_on_one_line(self):
+        # A Slack form field shows a hard line break as a break mid-sentence.
+        # Every line of the Steps block starts an item, a heading, or is blank.
+        skill = sync_style.build_slackbot(self._canonical_body())
+        steps = skill.split("## Steps\n\n```text\n", 1)[1].split("\n```", 1)[0]
+
+        for line in steps.split("\n"):
+            with self.subTest(line=line):
+                self.assertFalse(line.startswith(" "), "a wrapped continuation line")
+
     def _canonical_body(self):
         _, body = sync_style.split_frontmatter(
             sync_style.CANONICAL.read_text(encoding="utf-8")

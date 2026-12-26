@@ -98,12 +98,13 @@ do [INSTALL.md](../../INSTALL.md#the-always-on-snippet) no `~/.codex/AGENTS.md`.
 </details>
 
 <details>
-<summary><strong>Cursor, Gemini CLI, Copilot, Zed e instalação manual</strong></summary>
+<summary><strong>Cursor, Gemini CLI, Copilot, Zed, Slackbot e instalação manual</strong></summary>
 
 Veja [INSTALL.md](../../INSTALL.md). Nenhum deles tem espaço para output style,
 então as regras vêm como skill, arquivo de regras ou um bloco de `AGENTS.md`. No
 caminho da skill, digite `/attention-control` e diga "stop attention control"
-para desligar.
+para desligar. No Slackbot, escolha a skill em **Skills**, acima do campo de
+mensagem.
 
 </details>
 

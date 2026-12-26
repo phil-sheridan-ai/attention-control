@@ -96,11 +96,12 @@ Codex 会在插件技能名前加上插件名。说 “stop attention control”
 </details>
 
 <details>
-<summary><strong>Cursor、Gemini CLI、Copilot、Zed 和手动安装</strong></summary>
+<summary><strong>Cursor、Gemini CLI、Copilot、Zed、Slackbot 和手动安装</strong></summary>
 
 见 [INSTALL.md](../../INSTALL.md)。它们都没有输出风格位，所以这套规则以技能、
 规则文件或 `AGENTS.md` 段落的形式发布。走技能这条路时，输入
-`/attention-control`，说 “stop attention control” 即可关闭。
+`/attention-control`，说 “stop attention control” 即可关闭。在 Slackbot 中，
+从消息框上方的 **Skills** 选择这个技能。
 
 </details>
 

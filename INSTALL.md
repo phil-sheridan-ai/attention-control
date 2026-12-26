@@ -5,8 +5,8 @@ canonical text is [`output-styles/attention-control.md`](./output-styles/attenti
 `scripts/sync_style.py` generates every other file in this repo from it.
 
 Claude Code is the only agent with an output style slot. Codex, Cursor, Gemini
-CLI, Copilot, and Zed have none, so the same rules ship as a skill, a rules
-file, or an `AGENTS.md` block. Codex has a `personality` setting, but it takes
+CLI, Copilot, Zed, and Slackbot have none, so the same rules ship as a skill, a
+rules file, or an `AGENTS.md` block. Codex has a `personality` setting, but it takes
 three fixed values and reads no custom file.
 
 <details open>
@@ -494,6 +494,52 @@ Add [the snippet](#the-always-on-snippet) to `~/.config/zed/AGENTS.md`.
 </details>
 
 <details>
+<summary><strong>Slackbot</strong></summary>
+
+Slackbot has no output style, and it reads no file from this repo. It reads
+skills: instructions that you save in Slackbot. Skills need a paid Slack plan.
+You add a skill on desktop only.
+
+### Create the skill in Slackbot
+
+Open
+[`skills/attention-control/agents/slackbot.md`](./skills/attention-control/agents/slackbot.md).
+It holds one block for each field of the skill form.
+
+1. Click **Slackbot** at the top of your sidebar. Open the **Skills** tab.
+2. Click **Add skill**, then select **Create a skill**.
+3. Click **Build from scratch**.
+4. Paste the Description block below **Description**.
+5. Click **[New Skill]** and paste the Name block.
+6. Paste the Steps block below **Steps**.
+7. Paste the Output block below **Output**.
+8. Click **Use skill** to test it.
+
+Leave **Apps** empty. The rules use no app.
+
+### Invoke
+
+Click **Skills** above the message field and pick **Attention Control**. Then
+type your prompt. Say "stop attention control" to turn it off.
+
+Slackbot also picks a skill on its own when a request matches the skill
+description. This description tells Slackbot to use the skill only when you
+pick it or name it.
+
+### Update
+
+After `git pull`, open the skill from the **Skills** tab. Paste the changed
+blocks again.
+
+### Always-on
+
+Slack documents no setting that applies your instructions to every Slackbot
+conversation. Slackbot memory saves style preferences, but the memory
+documentation does not say that a preference applies to every reply.
+
+</details>
+
+<details>
 <summary><strong>OpenCode, Amp, Pi, and any other agent-skills harness</strong></summary>
 
 Any harness that reads agent skills works. The `skills` CLI knows 80 or more
@@ -626,6 +672,8 @@ Exceptions:
    `/attention-control:attention-control` and
    `$attention-control:attention-control`. A skill you copy in yourself keeps the
    short name.
+5. **Slackbot.** The rules apply after you pick the skill from **Skills** above
+   the message field, or name it in your prompt.
 
 ## Troubleshooting
 
