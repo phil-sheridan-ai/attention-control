@@ -330,6 +330,20 @@ SLACKBOT_OUTPUT = (
     " as written."
 )
 
+# Slackbot memory holds a style preference that applies without the skill.
+# This text is the one that passed in Slack: tested at this length, so a test
+# holds it under SLACKBOT_PREFERENCE_MAX characters. It names the rules that a
+# reader sees first, because Slack documents no length limit for a preference.
+SLACKBOT_PREFERENCE = (
+    "Style preference for every reply: Put the answer or the action on the first"
+    ' line. Number steps when there are 3 or more. End with one line that starts'
+    ' "Next action:". No opener, no recap, no closing offer. No hedging words such'
+    ' as "likely", "perhaps", or "may"; say plainly what you do not know. Use'
+    " active voice and simple tenses. Keep sentences under 25 words."
+)
+
+SLACKBOT_PREFERENCE_MAX = 400
+
 SLACKBOT_EXAMPLE_PROMPT = (
     "Use Attention Control: how do I set up a recurring reminder in Slack?"
 )
@@ -389,6 +403,14 @@ def build_slackbot(body: str) -> str:
             "## Example prompt",
             "",
             text_block(SLACKBOT_EXAMPLE_PROMPT),
+            "",
+            "## Memory preference (always-on)",
+            "",
+            "This block is not a skill field. Add it in Slackbot memory, below",
+            "**Style and Format Preferences**. Setup steps:",
+            "[INSTALL.md](../../../INSTALL.md#always-on-with-slackbot-memory).",
+            "",
+            text_block(SLACKBOT_PREFERENCE),
             "",
         ]
     )

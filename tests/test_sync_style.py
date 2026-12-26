@@ -108,6 +108,15 @@ class SyncStyleTest(unittest.TestCase):
             with self.subTest(line=line):
                 self.assertFalse(line.startswith(" "), "a wrapped continuation line")
 
+    def test_slackbot_preference_stays_at_the_tested_length(self):
+        # Slack documents no length limit for a memory preference. This text
+        # passed in Slack at its current length, so it may not grow past it.
+        self.assertLessEqual(
+            len(sync_style.SLACKBOT_PREFERENCE), sync_style.SLACKBOT_PREFERENCE_MAX
+        )
+        skill = sync_style.build_slackbot(self._canonical_body())
+        self.assertIn(sync_style.SLACKBOT_PREFERENCE, skill)
+
     def _canonical_body(self):
         _, body = sync_style.split_frontmatter(
             sync_style.CANONICAL.read_text(encoding="utf-8")

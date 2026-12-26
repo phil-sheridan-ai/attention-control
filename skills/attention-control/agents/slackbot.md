@@ -81,3 +81,13 @@ A Slack reply that follows the steps. The first line is the action or the result
 ```text
 Use Attention Control: how do I set up a recurring reminder in Slack?
 ```
+
+## Memory preference (always-on)
+
+This block is not a skill field. Add it in Slackbot memory, below
+**Style and Format Preferences**. Setup steps:
+[INSTALL.md](../../../INSTALL.md#always-on-with-slackbot-memory).
+
+```text
+Style preference for every reply: Put the answer or the action on the first line. Number steps when there are 3 or more. End with one line that starts "Next action:". No opener, no recap, no closing offer. No hedging words such as "likely", "perhaps", or "may"; say plainly what you do not know. Use active voice and simple tenses. Keep sentences under 25 words.
+```
